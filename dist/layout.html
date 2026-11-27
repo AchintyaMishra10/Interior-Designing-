@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Plan your space in 3D with Forma Room Studio." />
+    <title>Layout Planner — Forma Interior Studio</title>
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="estimate.css" />
+  </head>
+  <body>
+    <header>
+      <a
+        href="./"
+        class="brand"
+        aria-label="Back to room studio"
+        style="text-decoration: none; color: inherit"
+        >Forma.</a
+      ><span class="identity">LAYOUT PLANNER</span>
+      <div class="header-actions">
+        <a class="budget-shortcut" href="#budget">Budget estimator</a>
+        <span id="save" role="status">● Saved on this device</span
+        ><button id="export" class="dark" disabled>↓ Export image</button>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1
+            contenteditable="plaintext-only"
+            spellcheck="false"
+            id="title"
+            role="textbox"
+            aria-label="Project name"
+          >
+            Walnut House
+          </h1>
+          <p class="sub" id="room-caption">A furnished reconstruction of the collection room.</p>
+        </div>
+        <div class="room-tools">
+          <label for="room-picker">Collection room</label
+          ><select id="room-picker"></select
+          ><button id="undo" title="Undo last change">Undo</button>
+        </div>
+      </section>
+      <div class="view-bar">
+        <div class="modes" aria-label="Planner view">
+          <button id="perspective" aria-pressed="true">3D room</button
+          ><button id="plan" aria-pressed="false">Floor plan</button
+          ><button id="walk" aria-pressed="false">▷ Walkthrough</button>
+        </div>
+        <button id="reference">Room reference</button>
+      </div>
+      <div id="tour-controls" hidden>
+        <div class="playback">
+          <button id="play-tour">Play</button
+          ><input
+            type="range"
+            min="0"
+            max="1000"
+            step="1"
+            value="0"
+            id="timeline"
+            aria-label="Walkthrough position"
+          /><output id="timecode"></output><button id="explore">Walk yourself</button
+          ><label id="inset-label"
+            ><input type="checkbox" id="inset-toggle" checked /> Show floor plan</label
+          >
+        </div>
+        <div id="manual-controls" hidden>
+          <span>Drag to look. Use WASD or the movement buttons.</span>
+          <button data-move="ahead">Forward</button><button data-move="back">Back</button
+          ><button data-move="left">Left</button><button data-move="right">Right</button>
+        </div>
+        <p id="tour-message" role="status"></p>
+      </div>
+      <div class="workspace">
+        <section class="stage" aria-label="Interactive room">
+          <div id="viewport" aria-busy="true"></div>
+          <div id="layout-loading" role="status"><span>Loading furniture and finishes…</span></div>
+          <img id="studio-render" hidden alt="Ray-traced render of the starting layout" />
+          <canvas
+            id="floor-canvas"
+            hidden
+            tabindex="0"
+            aria-label="Furnished floor plan. Select furniture to move it."
+          ></canvas>
+          <video
+            id="tour-film"
+            playsinline
+            muted
+            hidden
+            preload="none"
+            aria-label="Rendered walkthrough of the starting layout"
+          ></video>
+          <button id="walk-map" hidden aria-label="Open this floor plan for editing">
+            <canvas id="walk-map-canvas" aria-hidden="true"></canvas><span>Open floor plan</span>
+          </button>
+          <div class="stage-top"><span id="dimensions"></span><span id="view-status"></span></div>
+          <div class="stage-bottom">
+            <span id="hint">Drag to orbit · Scroll to zoom</span
+            ><button
+              id="refine-view"
+              type="button"
+              hidden
+              aria-pressed="false"
+              title="Refine lighting for this still view"
+            >
+              Refine still</button
+            ><button id="reset" title="Reset camera" aria-label="Reset camera">⟲</button>
+          </div>
+        </section>
+        <aside class="controls">
+          <nav aria-label="Editor panels">
+            <button data-tab="design" aria-pressed="true">Finishes</button
+            ><button data-tab="objects" aria-pressed="false">Furniture</button
+            ><button data-tab="lighting" aria-pressed="false">Lighting</button
+            ><button data-tab="room" aria-pressed="false">Room</button>
+          </nav>
+          <div class="panel" id="design">
+            <p class="eyebrow">MATERIAL PALETTE</p>
+            <h2>Finishing touches</h2>
+            <div id="swatches"></div>
+          </div>
+          <div class="panel" id="objects" hidden>
+            <p class="eyebrow">FURNITURE LIBRARY</p>
+            <h2>Furnish the room</h2>
+            <div class="add">
+              <select id="catalog" aria-label="Furniture type"></select
+              ><button id="add" class="dark">+ Add</button>
+            </div>
+            <label class="field-label" for="pieces">In this room</label
+            ><select id="pieces" aria-label="Selected furniture"></select>
+            <div id="adjust" hidden>
+              <div class="positions">
+                <label>Left / right<input type="range" id="x" step="any" /></label
+                ><label>Front / back<input type="range" id="z" step="any" /></label
+                ><label
+                  >Rotation<input type="range" id="rotation" min="-180" max="180" step="5"
+                /></label>
+              </div>
+              <button id="remove">Remove piece</button>
+            </div>
+          </div>
+          <div class="panel" id="lighting" hidden>
+            <h2>Room lighting</h2>
+            <div class="lighting-sliders">
+              <label for="light-exposure">Brightness <output id="read-exposure"></output></label>
+              <input type="range" id="light-exposure" min="-100" max="100" value="0" />
+              <label for="light-warmth"
+                >Colour temperature <output id="read-warmth"></output
+              ></label>
+              <input type="range" id="light-warmth" min="-100" max="100" value="0" />
+            </div>
+            <button id="restore-light">Restore daylight</button>
+          </div>
+          <div class="panel" id="room" hidden>
+            <p class="eyebrow">ROOM SIZE</p>
+            <h2>Shape the space</h2>
+            <form id="room-form">
+              <label
+                >Width (m)<input
+                  type="number"
+                  id="width"
+                  min="4"
+                  max="10"
+                  step=".1"
+                  required /></label
+              ><label
+                >Depth (m)<input
+                  type="number"
+                  id="depth"
+                  min="4"
+                  max="10"
+                  step=".1"
+                  required /></label
+              ><button class="dark">Apply dimensions</button>
+            </form>
+            <a class="room-estimate-link" href="#budget">View room estimate</a>
+          </div>
+        </aside>
+      </div>
+      <div class="plan-actions">
+        <label id="route-label" hidden
+          ><input id="show-route" type="checkbox" /> Show walking route</label
+        ><a id="photo-link" href="./">Edit photographic finishes</a
+        ><button id="open-footage" class="text-action">Watch Olive Salon footage</button>
+      </div>
+      <section id="budget" class="budget" aria-labelledby="budget-title">
+        <div class="budget-head">
+          <div>
+            <p class="eyebrow">PROJECT PLANNING</p>
+            <h2 id="budget-title">Budget estimator<span>.</span></h2>
+            <p id="budget-room"></p>
+          </div>
+          <div class="estimate-summary" role="status">
+            <span>Estimated room total</span><strong id="budget-total"></strong>
+            <p id="budget-balance"></p>
+          </div>
+        </div>
+        <div class="budget-body">
+          <div class="budget-inputs">
+            <label for="budget-tier">Finish level</label
+            ><select id="budget-tier">
+              <option value="essential">Essential</option>
+              <option value="refined">Refined</option>
+              <option value="bespoke">Bespoke</option>
+            </select>
+            <label for="budget-target">Your target budget (₹)</label
+            ><input
+              id="budget-target"
+              type="number"
+              min="0"
+              max="1000000000"
+              step="any"
+              placeholder="Enter an amount"
+            />
+            <fieldset class="budget-scope">
+              <legend>Include in estimate</legend>
+              <label><input type="checkbox" data-scope="floor" checked /> Floor finish</label
+              ><label><input type="checkbox" data-scope="wall" checked /> Wall finish</label>
+              <label
+                ><input type="checkbox" data-scope="furniture" checked /> Furniture &amp;
+                décor</label
+              ><label
+                ><input type="checkbox" data-scope="lighting" checked /> Ceiling lighting</label
+              >
+              <label><input type="checkbox" data-scope="fixedWork" checked /> Built-in work</label>
+            </fieldset>
+            <button id="size-budget" type="button">Edit room dimensions</button>
+          </div>
+          <div class="budget-details">
+            <h3>Cost breakdown</h3>
+            <div class="cost-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Item</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Unit rate</th>
+                    <th scope="col">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="budget-lines"></tbody>
+              </table>
+            </div>
+            <details id="rate-details">
+              <summary>Edit rates and allowances</summary>
+              <p>Enter your supplier’s prices in INR for this finish level.</p>
+              <div id="budget-rates" class="rate-grid"></div>
+              <button id="restore-rates" type="button">Restore example rates</button>
+              <div class="rate-grid">
+                <label
+                  >Installation (%)<input
+                    id="budget-fitting"
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="any"
+                /></label>
+                <label
+                  >Contingency (%)<input
+                    id="budget-reserve"
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="any"
+                /></label>
+              </div>
+            </details>
+            <p class="estimate-note">
+              Illustrative INR estimate for the current room. Wall finishes use the full perimeter
+              at a 2.7 m ceiling height. Ceiling lighting allows one fitting per 8 m², rounded up.
+              Installation applies to included items, then contingency applies to the subtotal.
+              Built-in work has a room-specific allowance you can edit. Taxes, delivery, appliances
+              and structural work are excluded.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="looks">
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2>Change rooms</h2>
+        </div>
+        <div id="presets"></div>
+      </section>
+    </main>
+    <footer class="planner-footer">
+      <a href="./">Return to room studio</a
+      ><a href="layout-assets/CREDITS.txt">Materials and model credits</a>
+    </footer>
+    <dialog id="ref-dialog">
+      <div>
+        <h2 id="ref-title">Room reference</h2>
+        <button id="close-ref">Close</button>
+      </div>
+      <img id="ref-img" alt="" /><a id="ref-film" hidden href="./#house-film"
+        >Play the original film</a
+      >
+    </dialog>
+    <dialog id="footage-dialog" aria-labelledby="footage-title">
+      <div class="dialog-head">
+        <h2 id="footage-title">Olive Salon · filmed tour</h2>
+        <button id="close-footage">Close</button>
+      </div>
+      <video
+        id="footage-video"
+        controls
+        playsinline
+        muted
+        preload="none"
+        poster="tours/olive-salon.jpg"
+        aria-label="Walk from the hallway into Olive Salon"
+      ></video>
+      <div class="footage-caption">
+        <span>Film by Ali Jafar · Pexels</span
+        ><a id="footage-plan" href="./layout.html?room=olive-salon&amp;view=plan"
+          >Open its floor plan</a
+        >
+      </div>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

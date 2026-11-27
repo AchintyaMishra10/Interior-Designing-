@@ -1,0 +1,210 @@
+.budget-shortcut {
+  color: inherit;
+  text-underline-offset: 4px;
+  font-size: 0.9rem;
+}
+.light-toolbar {
+  display: flex;
+  gap: 8px;
+}
+.lighting-sliders {
+  display: grid;
+  gap: 0.45rem;
+  margin: 1.1rem 0;
+}
+.lighting-sliders label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+.lighting-sliders input + label {
+  margin-top: 0.65rem;
+}
+.lighting-sliders output {
+  color: #71614f;
+  font-size: 0.87rem;
+}
+.budget {
+  scroll-margin-top: 14px;
+  background: #f3f0e7;
+  border: 1px solid #dfd9ca;
+  padding: clamp(18px, 3vw, 45px);
+  margin: 2.2rem 0;
+}
+.budget-head {
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 0.64fr);
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #d8d0c0;
+  padding-bottom: 1.35rem;
+}
+.budget h2 {
+  font: 400 clamp(2.8rem, 5vw, 5rem) / 1 var(--serif);
+  letter-spacing: -0.045em;
+  margin: 0.5rem 0;
+}
+.budget h2 span {
+  color: #9b7752;
+}
+#budget-room,
+.estimate-note,
+.budget details > p {
+  color: #665f51;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.estimate-summary {
+  color: #fff8e9;
+  background: #34392d;
+  padding: 1rem 1.3rem;
+}
+.estimate-summary > span {
+  font-size: 0.88rem;
+}
+.estimate-summary strong {
+  display: block;
+  font: 400 clamp(2.1rem, 3.4vw, 3.6rem) var(--serif);
+  letter-spacing: -0.025em;
+}
+.estimate-summary p {
+  font-size: 0.92rem;
+  margin: 0.2rem 0 0;
+  color: #e6e2c9;
+}
+.estimate-summary p[data-status='over'] {
+  color: #ffccaa;
+}
+.budget-body {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.56fr) minmax(0, 1.4fr);
+  gap: clamp(20px, 5vw, 85px);
+  margin-top: 1.5rem;
+}
+.budget-inputs,
+.rate-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: stretch;
+}
+.budget label,
+.budget legend,
+.budget summary {
+  font-size: 0.95rem;
+}
+.budget-inputs > label:not(:first-child) {
+  margin-top: 0.7rem;
+}
+.budget-inputs input,
+.budget-inputs select,
+.rate-grid input {
+  width: 100%;
+  min-width: 0;
+}
+.budget-scope {
+  border: 0;
+  padding: 0;
+  margin: 1rem 0;
+}
+.budget-scope legend {
+  font-weight: 650;
+  margin-bottom: 0.4rem;
+}
+.budget-scope label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.35rem 0;
+}
+.budget-scope input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #646544;
+}
+.budget-details h3 {
+  font: 400 2rem var(--serif);
+  margin: 0;
+}
+.cost-table {
+  overflow: auto;
+}
+.cost-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.3rem 0 1rem;
+}
+.cost-table td,
+.cost-table th {
+  text-align: right;
+  padding: 0.5rem 0.45rem;
+  border-bottom: 1px solid #dad4c9;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.cost-table th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.cost-table thead th {
+  color: #6f6659;
+  font-size: 0.84rem;
+}
+.cost-table tbody th {
+  font-weight: 500;
+}
+.cost-table td {
+  white-space: nowrap;
+}
+.budget summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.rate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.65rem;
+  margin: 0.8rem 0;
+}
+.budget details {
+  padding: 0.75rem 0;
+  border-block: 1px solid #d8d0c0;
+}
+.estimate-note {
+  margin: 0.9rem 0 0;
+}
+@media (max-width: 700px) {
+  .budget-body {
+    grid-template-columns: 1fr;
+  }
+  .budget-inputs {
+    max-width: none;
+  }
+  .budget-head {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .budget {
+    margin: 1.5rem 0;
+  }
+  .cost-table td,
+  .cost-table th {
+    padding: 0.4rem 0.2rem;
+    font-size: 0.83rem;
+  }
+  .header-actions {
+    gap: 0.6rem;
+  }
+  .budget-shortcut {
+    font-size: 0.82rem;
+  }
+  .controls nav button {
+    padding: 0.55rem 0.35rem;
+  }
+}
+
+.room-estimate-link {
+  color: #5c553e;
+  text-underline-offset: 3px;
+  font-size: 0.91rem;
+}

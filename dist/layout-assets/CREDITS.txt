@@ -1,0 +1,45 @@
+Furniture geometry and materials
+
+Glam Velvet Sofa · © 2021 Wayfair, LLC · Eric Chadwick · CC BY 4.0
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa
+https://creativecommons.org/licenses/by/4.0/
+
+Sheen Chair · © 2020 Wayfair, LLC · Eric Chadwick · CC0
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair
+
+Diffuse Transmission Plant · © 2024 Darmstadt Graphics Group GmbH · Eric Chadwick, materials and animation, CC BY 4.0. Original asset by Rico Cilliers, 2021, CC0.
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DiffuseTransmissionPlant
+https://creativecommons.org/licenses/by/4.0/
+
+Models have been prepared for interactive rendering, with reduced textures, adjusted materials and static geometry.
+
+PBR scans and environment · Poly Haven · CC0
+https://polyhaven.com/a/wood_floor
+https://polyhaven.com/a/white_plaster_02
+https://polyhaven.com/a/rough_linen
+https://polyhaven.com/a/oak_veneer_01
+https://polyhaven.com/a/autumn_field
+
+Landscape photography from Unsplash
+https://images.unsplash.com/photo-1470770841072-f978cf4d019e
+https://images.unsplash.com/photo-1448375240586-882707db888b
+
+Three.js module dependencies · MIT · see ../three-license.txt
+The lamp base uses Poly Haven Marble 01, CC0.
+https://polyhaven.com/a/marble_01
+
+Olive Salon filmed walkthrough
+Elegant Modern Living Room Interior Design, filmed by Ali Jafar.
+https://www.pexels.com/video/elegant-modern-living-room-interior-design-36842452/
+https://www.pexels.com/license/
+
+Collection planners and camera tours
+Room geometry, supplementary furniture, ray-traced views, floor-plan furniture images
+and guided camera paths were reconstructed for Forma from the credited room imagery.
+Dimensions are estimates. The Olive Salon reference and poster come from the film above.
+The other reference details are cropped from the corresponding collection room images.
+
+Progressive renderer
+three-gpu-pathtracer (MIT), see path-tracer-license.txt.
+three-mesh-bvh (MIT), see mesh-bvh-license.txt.
+RoundedBoxGeometry is part of Three.js, see ../three-license.txt.

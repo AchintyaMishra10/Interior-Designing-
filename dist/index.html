@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#1d1b16" />
+    <meta
+      name="description"
+      content="Compare a room transformation, find your interior style, walk your 3D design and estimate the cost."
+    />
+    <title>Forma — Interior Studio</title>
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="discovery.css" />
+    <link rel="preload" as="image" href="rooms/signature.jpg" />
+  </head>
+  <body>
+    <header class="mast">
+      <a href="./" class="logo" aria-label="Forma home">Forma<span>.</span></a
+      ><span class="mast-label">INTERIOR STUDIO</span>
+      <nav aria-label="Studio">
+        <a href="#transformation">Before &amp; after</a><a href="#style-finder">Style finder</a>
+        <a id="nav-plan" href="./layout.html?room=walnut-house">3D planner</a>
+        <a id="nav-budget" href="./layout.html?room=walnut-house#budget">Budget estimator</a>
+      </nav>
+      <button id="my-designs" class="outline">
+        My designs <span class="bookmark" aria-hidden="true"></span>
+      </button>
+    </header>
+    <main>
+      <section class="hero" aria-label="Featured room" id="hero">
+        <img
+          class="hero-photo"
+          id="hero-img"
+          src="rooms/signature.jpg"
+          alt="Warm walnut living room"
+        />
+        <div class="veil"></div>
+        <div class="hero-content">
+          <p class="overline"><i></i> THE ROOM COLLECTION</p>
+          <h1 id="hero-name">Walnut House</h1>
+          <p class="material-line" id="hero-desc">Smoked walnut, travertine &amp; linen</p>
+          <button class="ivory" id="start">
+            Design this room <span class="sliders" aria-hidden="true"></span>
+          </button>
+          <a class="hero-tour" id="hero-tour" href="./layout.html?room=walnut-house&amp;view=walk"
+            >▷ Walk this room</a
+          >
+          <button class="hero-film" id="watch-film">▶ Watch house film</button>
+        </div>
+        <div class="hero-bottom">
+          <a class="explore" href="#collection"
+            ><span class="mouse" aria-hidden="true"></span> Explore the collection</a
+          >
+          <div class="film" id="film" aria-label="Featured rooms"></div>
+        </div>
+      </section>
+      <section class="transformation" id="transformation" aria-labelledby="transformation-title">
+        <div class="transform-copy">
+          <p class="overline">BEFORE &amp; AFTER</p>
+          <h2 id="transformation-title">Walnut House, reimagined<span>.</span></h2>
+          <p>
+            Slide between the plain starting room and the proposed interior. See what changes when
+            walnut shelving, a linen sofa and travertine take their place.
+          </p>
+          <a class="transform-link" href="./layout.html?room=walnut-house">Explore the 3D room</a>
+        </div>
+        <figure>
+          <div class="transformation-image" id="transformation-image">
+            <img
+              src="rooms/signature.jpg"
+              alt="Proposed interior with walnut paneling, a linen sofa and a travertine table"
+              loading="lazy"
+            />
+            <img
+              class="before-photo"
+              src="rooms/walnut-before.webp"
+              alt="Starting interior with plain walls and basic furniture"
+              loading="lazy"
+            />
+            <span class="photo-tag before-tag">Before</span
+            ><span class="photo-tag after-tag">After</span>
+            <span class="split-line" aria-hidden="true"><b>‹ ›</b></span>
+            <input
+              id="transformation-slider"
+              type="range"
+              min="0"
+              max="100"
+              value="48"
+              aria-label="Reveal the starting room or the proposed interior"
+            />
+          </div>
+          <figcaption>Design concept · Drag the divider or use the arrow keys.</figcaption>
+        </figure>
+      </section>
+      <section class="finder" id="style-finder" aria-labelledby="finder-title">
+        <div class="finder-intro">
+          <p class="overline">STYLE FINDER</p>
+          <h2 id="finder-title">Find your style<span>.</span></h2>
+          <p>
+            Three choices lead to a Modern, Luxury or Minimalist room you can explore and price.
+          </p>
+        </div>
+        <form id="quiz-form">
+          <p id="quiz-progress"></p>
+          <fieldset>
+            <legend id="quiz-question" tabindex="-1">How would you like the room to feel?</legend>
+            <div id="quiz-options"></div>
+          </fieldset>
+          <div class="quiz-actions">
+            <button type="button" id="quiz-prev" hidden>Back</button
+            ><button type="submit" id="quiz-next" class="ivory" disabled>Next question</button>
+          </div>
+        </form>
+        <div id="quiz-result" hidden>
+          <img id="matched-photo" alt="" />
+          <div>
+            <p class="overline">YOUR STYLE MATCH</p>
+            <h3 id="matched-style" tabindex="-1"></h3>
+            <strong id="matched-room"></strong>
+            <p id="matched-desc"></p>
+            <p id="matched-why"></p>
+            <div class="result-links">
+              <a class="ivory" id="matched-plan" href="./layout.html">Open in 3D</a
+              ><a id="matched-budget" href="./layout.html#budget">Estimate this room</a>
+            </div>
+            <button type="button" id="quiz-restart">Retake quiz</button>
+          </div>
+        </div>
+      </section>
+      <section class="collection" id="collection">
+        <div class="collection-head">
+          <div>
+            <h2>Room collection<span>.</span></h2>
+          </div>
+          <p>Choose a space to edit its finishes, plan the furniture, or walk through it.</p>
+        </div>
+        <div id="cards" class="cards"></div>
+      </section>
+      <section class="house-film-section" id="house-film" aria-labelledby="film-title">
+        <div class="film-story">
+          <p class="overline">FILMED INTERIOR</p>
+          <h2 id="film-title">Olive Salon<span>.</span></h2>
+          <p>
+            Follow the hallway into a living room of olive mouldings and warm upholstery. Then walk
+            through its planning model and try your own arrangement.
+          </p>
+          <a class="ivory" href="./layout.html?room=olive-salon&amp;view=plan"
+            >Open this floor plan</a
+          >
+          <a class="film-walk" href="./layout.html?room=olive-salon&amp;view=walk"
+            >Walk the 3D layout</a
+          >
+          <small>Film by Ali Jafar · Pexels</small>
+        </div>
+        <figure>
+          <video
+            id="house-video"
+            controls
+            playsinline
+            muted
+            preload="metadata"
+            poster="tours/olive-salon.jpg"
+            aria-label="Filmed walkthrough from the entrance into Olive Salon"
+          >
+            <source src="tours/olive-salon.mp4" type="video/mp4" />
+          </video>
+        </figure>
+      </section>
+      <section id="material-study" class="study" aria-labelledby="study-heading">
+        <div class="study-copy">
+          <p class="overline">MATERIAL STUDY</p>
+          <h2 id="study-heading">Linen in <br />afternoon light<span>.</span></h2>
+          <p class="study-description">
+            Restyle the Walnut House sofa in the light of an olive grove.
+          </p>
+          <div id="study-swatches" class="study-swatches" aria-label="Sofa fabric colours"></div>
+          <p id="study-finish" aria-live="polite">Natural linen</p>
+          <button id="study-open" class="ivory">Design with this finish</button>
+        </div>
+        <div class="study-image">
+          <img src="rooms/signature.jpg" alt="" loading="lazy" /><canvas
+            id="study-preview"
+            aria-label="Live close-up of the selected sofa finish"
+          ></canvas>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="logo" href="./">Forma.</a><a href="./layout.html">Open layout planner</a>
+    </footer>
+    <dialog id="editor" class="editor" aria-label="Room design editor">
+      <div class="edit-head">
+        <button id="exit" class="close-edit">× <span>Close studio</span></button
+        ><strong id="edit-title"></strong
+        ><button id="save-design" class="ivory">Save design</button>
+      </div>
+      <div class="edit-body">
+        <div class="stage">
+          <canvas id="photo-canvas" aria-label="Interactive finish preview"></canvas>
+          <div id="pins"></div>
+          <div class="compare-ui" hidden id="compare-ui">
+            <span class="original">Original</span><span class="edited">Your design</span>
+            <div class="divider" id="divider"><b>↔</b></div>
+            <input
+              id="wipe"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Before and after divider"
+            />
+          </div>
+          <div class="stage-toolbar">
+            <button id="toggle-pins" aria-pressed="true">Material pins</button
+            ><button id="compare" aria-pressed="false">Compare</button>
+          </div>
+        </div>
+        <aside class="settings">
+          <div class="tab-list" aria-label="Design settings">
+            <button data-tab="materials" aria-pressed="true">Materials</button
+            ><button data-tab="light" aria-pressed="false">Lighting</button>
+          </div>
+          <section id="materials">
+            <h2>Finish palette</h2>
+            <div class="field">
+              <label for="surface">Surface</label
+              ><select id="surface"></select>
+            </div>
+            <p class="field-title">Colour</p>
+            <div class="swatches" id="swatches"></div>
+            <div class="custom">
+              <label for="custom">Custom colour</label><input type="color" id="custom" />
+            </div>
+            <button id="original" class="text-button">Restore original finish</button>
+          </section>
+          <section id="light" hidden>
+            <h2>Room lighting</h2>
+            <div class="field">
+              <label for="exposure">Exposure <output id="exposure-value"></output></label
+              ><input type="range" min="-100" max="100" value="0" id="exposure" />
+            </div>
+            <div class="field">
+              <label for="warmth">Warmth <output id="warmth-value"></output></label
+              ><input type="range" min="-100" max="100" value="0" id="warmth" />
+            </div>
+          </section>
+          <div class="planner-links">
+            <a id="editor-plan" href="layout.html">Open floor plan</a
+            ><a id="editor-tour" href="layout.html">Walk this design</a>
+          </div>
+          <div class="edit-actions">
+            <button id="undo" class="outline">Undo</button
+            ><button id="export" class="solid">Export image</button>
+          </div>
+          <p class="feedback" id="feedback" role="status"></p>
+        </aside>
+      </div>
+    </dialog>
+    <dialog id="library" aria-labelledby="library-title">
+      <div class="library-head">
+        <h2 id="library-title">My designs</h2>
+        <button class="circle" id="library-close" aria-label="Close saved designs">×</button>
+      </div>
+      <p class="library-info">Designs saved in this browser.</p>
+      <div id="saved-list"></div>
+      <div class="library-status">
+        <span id="library-message" role="status"></span
+        ><button id="restore-save" class="text-button" hidden>Undo removal</button>
+      </div>
+    </dialog>
+    <script type="module" src="studio.js"></script>
+    <script type="module" src="style-finder.js"></script>
+  </body>
+</html>
