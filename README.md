@@ -1,8 +1,8 @@
-# Forma Room Studio
+# Zenish Room Studio
 
 ![Sunlit Gallery room render from the Forma planner](dist/layout-assets/renders/sunlit-gallery.jpg)
 
-Forma Room Studio is an interactive interior design website. Start with a furnished room, try a different layout, then walk through it and estimate what the design could cost.
+Zenish Room Studio is an interactive interior design website. Start with a furnished room, try a different layout, then walk through it and estimate what the design could cost.
 
 [Open the hosted studio (owner access)](https://forma-room-studio.glacialmule1.chatgpt.site/)
 

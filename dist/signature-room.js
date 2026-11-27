@@ -8,7 +8,7 @@ export const signatureRoom = {
   src: 'rooms/signature.jpg',
   width: 1536,
   height: 1024,
-  credit: 'Forma Room Studio',
+  credit: 'Zenish Room Studio',
   source: 'Original architectural visualization',
   surfaces: [
     {

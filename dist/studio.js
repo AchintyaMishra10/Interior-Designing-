@@ -334,7 +334,7 @@ $('export').onclick = async () => {
       url = URL.createObjectURL(blob),
       link = el('a');
     link.href = url;
-    link.download = room.id + '-forma.png';
+    link.download = room.id + '-zenish.png';
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
     $('feedback').textContent = 'Room image exported.';

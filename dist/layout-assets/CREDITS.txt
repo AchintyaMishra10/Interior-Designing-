@@ -35,7 +35,7 @@ https://www.pexels.com/license/
 
 Collection planners and camera tours
 Room geometry, supplementary furniture, ray-traced views, floor-plan furniture images
-and guided camera paths were reconstructed for Forma from the credited room imagery.
+and guided camera paths were reconstructed for Zenish Room Studio from the credited room imagery.
 Dimensions are estimates. The Olive Salon reference and poster come from the film above.
 The other reference details are cropped from the corresponding collection room images.
 
