@@ -1,0 +1,7 @@
+node_modules/
+.test-output/
+__pycache__/
+authoring/finishing/
+authoring/raw-movies/
+
+authoring/geometry/capture.mjs
