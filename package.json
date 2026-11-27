@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/budget.mjs && node tests/style-finder.mjs && node tests/studio.mjs && node tests/photo-engine.mjs && node tests/room-photos.mjs && node tests/scene.mjs && node tests/planner.mjs sunlit-gallery webgl && node tests/planner.mjs walnut-house",
+    "test": "node tests/furniture-models.mjs && node tests/budget.mjs && node tests/style-finder.mjs && node tests/studio.mjs && node tests/photo-engine.mjs && node tests/room-photos.mjs && node tests/scene.mjs && node tests/planner.mjs sunlit-gallery webgl && node tests/planner.mjs walnut-house",
     "benchmark": "node tests/benchmark.mjs"
   },
   "devDependencies": {

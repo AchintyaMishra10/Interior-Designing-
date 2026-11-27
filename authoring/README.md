@@ -10,6 +10,8 @@ Run the commands below from the repository root. The web app can run with the as
 | [anchors](anchors/) | Five viewpoints per room, with raw and denoised frames used to produce the guided tours. |
 | [sprites](sprites/) | Transparent furniture cutouts used for the plan view. |
 
+[Ungraded media](ungraded/) contains the camera and floor-plan stills and guided videos before finishing. To regrade the originals, copy the stills to `dist/layout-assets/renders/` before running the still finishing script, or copy the videos to `authoring/raw-movies/` before running the movie grading script.
+
 ## Export a room design
 
 Edit the [layout definitions](../dist/layouts.js) or [room geometry](../dist/collection-interior.js). After running `npm ci`, use `node authoring/export-room.mjs` to export all five current rooms to `.test-output/geometry/`. The export includes meshes, materials and a 121-point camera path for each room. The checked-in scenes preserve the geometry used for the shipped films. To bake a new design in their place, pass `authoring/geometry` as the export directory.
